@@ -1,0 +1,61 @@
+/* Styles for the Lift React Native showcase (src/components/liftRN).
+   Home.css forces `.darkHome * { color: white }`, so the rules below use a
+   higher specificity where an element must keep its own color. */
+
+.lift-accent { color: #5D3FD3; }
+.darkHome .lift-accent { color: #a594f9; }
+
+.lift-muted { color: #4b5563; }
+.darkHome .lift-muted { color: #cbd5e1; }
+
+/* Phone mockups always render in the app's own light theme. */
+.lift-phone, .lift-phone *,
+.darkHome .lift-phone, .darkHome .lift-phone * { color: #1f2937; }
+.lift-phone .lift-phone-accent,
+.darkHome .lift-phone .lift-phone-accent { color: #5D4DE4; }
+.lift-phone .lift-phone-muted,
+.darkHome .lift-phone .lift-phone-muted { color: #6b7280; }
+.lift-phone .lift-phone-invert,
+.darkHome .lift-phone .lift-phone-invert { color: #ffffff; }
+
+/* Code blocks */
+.lift-code, .lift-code *,
+.darkHome .lift-code, .darkHome .lift-code * { color: #e5e7eb; }
+.lift-code .lift-tok-key, .darkHome .lift-code .lift-tok-key { color: #b8a9ff; }
+.lift-code .lift-tok-str, .darkHome .lift-code .lift-tok-str { color: #7dd3fc; }
+.lift-code .lift-tok-com, .darkHome .lift-code .lift-tok-com { color: #8b93a7; font-style: italic; }
+.lift-code .lift-tok-num, .darkHome .lift-code .lift-tok-num { color: #fbbf24; }
+
+/* Status badges */
+.lift-badge, .darkHome .lift-badge { color: #111827; }
+.lift-badge-built { background: #bbf7d0; }
+.lift-badge-wip { background: #fde68a; }
+.lift-badge-planned { background: #e5e7eb; }
+
+/* Screen map tree lines */
+.lift-tree ul { position: relative; padding-left: 1.5rem; }
+.lift-tree li { position: relative; padding-left: 1rem; }
+.lift-tree li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid currentColor;
+    opacity: 0.35;
+}
+.lift-tree li:last-child::before { bottom: auto; height: 1.4rem; }
+.lift-tree li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.4rem;
+    width: 0.85rem;
+    border-top: 2px solid currentColor;
+    opacity: 0.35;
+}
+
+/* The root node has no parent, so no connector lines. */
+.lift-tree > ul > li::before,
+.lift-tree > ul > li::after { display: none; }
+.lift-tree > ul > li { padding-left: 0; }
