@@ -6,6 +6,7 @@ import resume from "../assets/resume.png";
 import "../css/Home.css";
 import Projects from "./Projects"
 import WebProjects from './WebProjects';
+import LiftRNShowcase from './liftRN/LiftRNShowcase';
 import Footer from "./Footer"
 import coding from "../assets/coding.svg"
 import uiDesign from "../assets/ui-design.svg"
@@ -120,7 +121,7 @@ const Home = () => {
 
         },
         {
-            name: "Lift App",
+            name: "Lift App (Android)",
             type: 'Project',
             text: "Allows powerlifters, bodybuilders, and fitness enthusiasts to create and perfect their workout routines through an intuitive and fast user interface. Users can share their accumulated knowledge, learn from others by exchanging routines with friends, and discover new workouts through the app. Lift also allows users to log their sessions during every workout to see exactly how they performed each day. Another notable feature is the ability to track personal records for each Olympic lift, offering insights into one's progress over time. Users have the option to display this information on their personal profiles as well. I developed this app myself using Java / Material3 and utilized FirebaseAuth and FirebaseFirestore for the backend. I recently released the first production version on the Google Play Store, please download my app and try it out using the link above!",
             tech: ['Java', 'Firebase', 'Android'],
@@ -529,6 +530,11 @@ const Home = () => {
             {
                 workQuery != "" ?
                     <div className='flex flex-col h-auto w-screen items-center mt-10' ref={workQueryRef}>
+                        {workQuery === "Project" ?
+                            <LiftRNShowcase darkLight={darkLight} isSmallViewport={isSmallViewport} />
+                            :
+                            <></>
+                        }
                         {projects.filter((project) => project.type === workQuery).map((project, i) => (
                             <motion.div className='lg:flex-row flex-col justify-center lg:w-3/5 w-[90vw] items-center flex lg:m-24 m-14'>
                                 <motion.div className={'lg:w-1/2 lg:h-1/4 lg:m-4 border-solid border-2 border-black rounded-lg ' + (i % 2 == 0 && !isSmallViewport ? ' order-first' : ' order-last')}
